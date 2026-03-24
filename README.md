@@ -1,39 +1,50 @@
-# 🚦 Traffic Light Controller (Verilog / Digital Design)
+# Traffic Light Controller (Verilog / Digital Design)
 
-## 📌 Overview
+A sensor-driven traffic light controller written in **Verilog HDL** for a 2-road intersection (Main road + Side road). The design uses a simple **finite state machine (FSM)** with timed transitions and switches right-of-way when a vehicle is detected on the side road.
 
-This project implements a **Traffic Light Controller** using **Verilog HDL**.
-It manages traffic flow between a **main road** and a **side road** using a **sensor-based control system**.
+## Table of Contents
 
-The controller ensures efficient traffic handling by dynamically switching signals based on vehicle presence.
+- [Overview](#overview)
+- [Features](#features)
+- [How it works](#how-it-works)
+- [Signal encoding](#signal-encoding)
+- [Project structure](#project-structure)
+- [Simulation](#simulation)
+- [Synthesis outputs](#synthesis-outputs)
+- [Getting started](#getting-started)
+- [Applications](#applications)
+- [Future improvements](#future-improvements)
+- [License](#license)
 
----
+## Overview
 
-## ⚙️ Features
+- **Default**: Main road stays **GREEN**.
+- **Trigger**: When **Sensor = 1** (vehicle detected on the side road), the controller transitions the lights to safely grant the side road a GREEN phase.
+- **Return**: After the side-road phase completes, control returns to the main road.
 
-* 🚗 Sensor-based traffic detection
-* 🔄 Automatic signal switching
-* ⏱️ Timed transitions between states
-* 🟢🟡🔴 Standard traffic light sequence (Red, Yellow, Green)
-* 📊 Simulation waveform support
-* 🧩 RTL and synthesized design included
+## Features
 
----
+- Sensor-based traffic detection
+- Automatic signal switching using an FSM
+- Timed transitions between states (GREEN → YELLOW → RED)
+- Standard R/Y/G traffic light sequencing
+- Simulation waveform included
+- RTL + synthesized schematics included
 
-## 🧠 System Working
+## How it works
 
-* By default, the **main road signal remains GREEN**.
-* When a vehicle is detected on the **side road (Sensor = 1)**:
+When a vehicle is detected on the side road:
 
-  * Main Road: GREEN → YELLOW → RED
-  * Side Road: RED → GREEN → YELLOW
-* After the cycle completes, control returns to the main road.
+- **Main road**: GREEN → YELLOW → RED
+- **Side road**: RED → GREEN → YELLOW
 
----
+Then the system transitions back to the default (main road GREEN).
 
-## 🏗️ Design Details
+> Tip: If you add/modify timing parameters in the Verilog, update the simulation table below to match.
 
-### Signal Encoding (RYG Format)
+## Signal encoding
+
+Lights are encoded in **RYG** format:
 
 | Binary | Meaning |
 | ------ | ------- |
@@ -41,12 +52,10 @@ The controller ensures efficient traffic handling by dynamically switching signa
 | 010    | Yellow  |
 | 100    | Red     |
 
----
-
-## 📂 Project Structure
+## Project structure
 
 ```
-Traffic-Light-Controller/
+FPGA-Based-Traffic-Light-Controller-with-Priority-System/
 │
 ├── src/
 │   └── traffic_light_controller.v
@@ -64,9 +73,13 @@ Traffic-Light-Controller/
 └── README.md
 ```
 
----
+## Simulation
 
-## 🖥️ Simulation Results
+### Waveform
+
+![Simulation waveform](simulation/waveform.png)
+
+### Sample results
 
 | Time (ns) | Sensor | MAIN (RYG) | SIDE (RYG) |
 | --------- | ------ | ---------- | ---------- |
@@ -84,68 +97,51 @@ Traffic-Light-Controller/
 | 470000    | 0      | 100        | 010        |
 | 475000    | 0      | 001        | 100        |
 
----
+## Synthesis outputs
 
-## 🧪 Tools & Technologies
+### RTL schematic
 
-* Verilog HDL
-* ModelSim / Xilinx Vivado (Simulation)
-* Xilinx Vivado (Synthesis)
+![RTL schematic](synthesis/rtl_schematic.png)
 
----
+### Synthesized design
 
-## 🚀 Getting Started
+![Synthesized design](synthesis/synthesized_design.png)
 
-### 1️⃣ Clone the Repository
+## Getting started
+
+### 1) Clone the repository
 
 ```bash
-git clone https://github.com/your-username/traffic-light-controller.git
-cd traffic-light-controller
+git clone https://github.com/Arighna2003/FPGA-Based-Traffic-Light-Controller-with-Priority-System.git
+cd FPGA-Based-Traffic-Light-Controller-with-Priority-System
 ```
 
-### 2️⃣ Run Simulation
+### 2) Run simulation (ModelSim / Vivado)
 
-* Open the project in ModelSim / Vivado
-* Compile Verilog files
-* Run:
+1. Open the project in ModelSim or Vivado.
+2. Compile the Verilog sources from `src/`.
+3. Run the simulation (ModelSim example):
 
-```bash
+```tcl
 run -all
 ```
 
----
+## Applications
 
-## 📚 Applications
+- Smart traffic control systems
+- Embedded/digital system design practice
+- FPGA-based automation
+- IoT-based traffic monitoring (with extensions)
 
-* Smart traffic control systems
-* Embedded system design
-* FPGA-based automation
-* IoT-based traffic monitoring
+## Future improvements
 
----
+- Adaptive timing (traffic-aware)
+- Multi-lane / multi-approach intersections
+- Emergency vehicle priority system
+- Real-time IoT integration
 
-## 🔮 Future Improvements
-
-* Adaptive timing using AI/ML
-* Multi-lane traffic control
-* Emergency vehicle priority system
-* Real-time IoT integration
-
----
-
-## 👨‍💻 Author
-
-**Agnik Maity**
-Institute of Engineering & Management, Kolkata
-
----
-
-## 📜 License
+## License
 
 This project is licensed under the **GNU License**.
-
----
-
-## ⭐ Support
 
 If you like this project, give it a ⭐ on GitHub!
